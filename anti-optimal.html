@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反内耗娱乐决策站 · 反最优选择</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">反内耗娱乐决策站</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="status.html">测电量</a>
+        <a href="anti-optimal.html" class="active">反最优</a>
+        <a href="draw.html">抽签</a>
+        <a href="result.html">结果</a>
+        <a href="quotes.html">语录墙</a>
+        <a href="about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <ol class="steps">
+      <li class="done"><span>1</span>测电量</li>
+      <li class="active"><span>2</span>反最优</li>
+      <li><span>3</span>抽签</li>
+      <li><span>4</span>方案</li>
+    </ol>
+    <section class="card">
+      <h1>别选最好的，选不让你难受的</h1>
+
+      <div class="notice" id="tip"></div>
+      <p class="muted" id="badge"></p>
+
+      <h2>我现在不想（多选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想努力"><span>不想努力</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想见人"><span>不想见人</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想做选择"><span>不想做选择</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想回消息"><span>不想回消息</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想花钱"><span>不想花钱</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想出校门"><span>不想出校门</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想社交"><span>不想社交</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想回宿舍"><span>不想回宿舍</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想见熟人"><span>不想见熟人</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想入镜被拍"><span>不想入镜被拍</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想挤公交地铁"><span>不想挤公交地铁</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想运动"><span>不想运动</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想显得很闲"><span>不想显得很闲</span></label>
+        <label class="chip"><input type="checkbox" name="dislikes" value="不想听大道理"><span>不想听大道理</span></label>
+      </div>
+
+      <p style="margin-top:28px">
+        <button class="btn btn-primary btn-block" id="goBtn" type="button">开始抽签出逃</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 反内耗娱乐决策站 · 数据仅保存在你的浏览器里</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    var b = getBattery();
+    var level = batteryLevel(b);
+    document.getElementById('badge').textContent = '当前电量 ' + b + '% · ' + level.short;
+
+    var tip = document.getElementById('tip');
+    if (b >= 70) {
+      tip.textContent = '你还有精力，但不必强迫自己打卡高质量行程';
+    } else if (b < 40) {
+      tip.textContent = '电量不足，不要硬撑着去自习、去凑热闹';
+    } else {
+      tip.textContent = '电量中等，选点低强度的，别给自己加戏';
+    }
+
+    document.getElementById('goBtn').addEventListener('click', function () {
+      var els = document.querySelectorAll('input[name="dislikes"]:checked');
+      var list = Array.prototype.map.call(els, function (e) { return e.value; });
+      setDislikes(list);
+      location.href = 'draw.html';
+    });
+  </script>
+</body>
+</html>

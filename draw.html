@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反内耗娱乐决策站 · 抽签出逃</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">反内耗娱乐决策站</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="status.html">测电量</a>
+        <a href="anti-optimal.html">反最优</a>
+        <a href="draw.html" class="active">抽签</a>
+        <a href="result.html">结果</a>
+        <a href="quotes.html">语录墙</a>
+        <a href="about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <ol class="steps">
+      <li class="done"><span>1</span>测电量</li>
+      <li class="done"><span>2</span>反最优</li>
+      <li class="active"><span>3</span>抽签</li>
+      <li><span>4</span>方案</li>
+    </ol>
+    <section class="card">
+      <h1 style="text-align:center">抽一个不用负责的下午</h1>
+
+      <div class="draw-stage">
+        <div class="draw-name" id="drawName">?</div>
+        <p>
+          <button class="btn btn-primary" id="drawBtn" type="button">随机逃离</button>
+        </p>
+        <p class="muted">做完上一个方案再抽，没有次数限制；没做就换会提醒你一下。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 反内耗娱乐决策站 · 今天别反复挑选，抽到哪个算哪个</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    var btn = document.getElementById('drawBtn');
+    var nameEl = document.getElementById('drawName');
+
+    btn.addEventListener('click', function () {
+      var check = redrawCheck();
+      if (check.prompt) {
+        if (!confirm(check.prompt)) {
+          return;
+        }
+      }
+
+      var battery = getBattery();
+      var duration = getDuration();
+      var dislikes = getDislikes();
+      var context = getContext();
+      var events = getEvents();
+      var pressure = getPressure();
+      var pool = filterPlans(battery, duration, dislikes, context, events, pressure);
+      var finalPlan = pickPlan(pool);
+
+      btn.disabled = true;
+      btn.textContent = '抽签中…';
+      nameEl.classList.add('rolling');
+
+      var n = 0;
+      var total = 16;
+      var timer = setInterval(function () {
+        nameEl.textContent = pool[Math.floor(Math.random() * pool.length)].name;
+        n++;
+        if (n >= total) {
+          clearInterval(timer);
+          nameEl.classList.remove('rolling');
+          nameEl.textContent = finalPlan.name;
+          setLastPlan(finalPlan);
+          setLastPlanDone(false);
+          setTimeout(function () {
+            location.href = 'result.html';
+          }, 500);
+        }
+      }, 85);
+    });
+  </script>
+</body>
+</html>

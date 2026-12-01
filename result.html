@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反内耗娱乐决策站 · 方案结果</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">反内耗娱乐决策站</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="status.html">测电量</a>
+        <a href="anti-optimal.html">反最优</a>
+        <a href="draw.html">抽签</a>
+        <a href="result.html" class="active">结果</a>
+        <a href="quotes.html">语录墙</a>
+        <a href="about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <ol class="steps">
+      <li class="done"><span>1</span>测电量</li>
+      <li class="done"><span>2</span>反最优</li>
+      <li class="done"><span>3</span>抽签</li>
+      <li class="active"><span>4</span>方案</li>
+    </ol>
+
+    <section class="card result-card" id="resultCard">
+      <div id="emptyState" style="display:none">
+        <h1>还没有抽到方案</h1>
+        <p class="muted">先去抽一个不用负责的下午吧。</p>
+        <p><a class="btn btn-primary" href="draw.html">去抽签</a></p>
+      </div>
+
+      <div id="planContent" style="display:none">
+        <div class="result-banner">
+          <span class="banner-label">你的出逃方案</span>
+          <h1 id="pName"></h1>
+          <p id="pReason"></p>
+          <p id="pContextNote" style="font-size:14px;opacity:0.85;margin-top:6px"></p>
+          <p id="pPressureNote" style="font-size:14px;opacity:0.85;margin-top:6px"></p>
+        </div>
+
+        <div class="diag-strip" id="diagStrip"></div>
+
+        <div class="scene" id="sceneArea"></div>
+        <div class="dialogue" id="dialogueArea"></div>
+
+        <div class="field">
+          <span class="label">预计耗时</span>
+          <span class="value" id="pTime"></span>
+        </div>
+        <div class="field">
+          <span class="label">预估花费</span>
+          <span class="value" id="pCost"></span>
+        </div>
+        <div class="field">
+          <span class="label">电量消耗</span>
+          <span class="value" id="pDrain"></span>
+        </div>
+        <div class="field">
+          <span class="label">标签</span>
+          <span class="value tags" id="pTags"></span>
+        </div>
+        <div class="field" id="placeField" style="display:none">
+          <span class="label">推荐地点</span>
+          <span class="value" id="pPlace"></span>
+        </div>
+        <div class="field">
+          <span class="label">硬性规则</span>
+          <div class="rule-box" id="pRule"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:22px">
+          <button class="btn btn-primary" id="keepBtn" type="button">我就执行这个</button>
+          <button class="btn btn-ghost" id="redrawBtn" type="button">重新抽一个</button>
+        </div>
+
+        <div id="altSection" style="margin-top:26px">
+          <h3>同类型备选，想看再换一个</h3>
+          <div class="alt-list" id="altList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 反内耗娱乐决策站 · 数据仅保存在你的浏览器里</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    function tagClass(t) {
+      var map = {
+        "独处": "tag-teal",
+        "户外": "tag-green",
+        "昆明本地": "tag-blue",
+        "低消费": "tag-gold",
+        "无效快乐": "tag-orange",
+        "安静": "tag-slate",
+        "随机": "tag-purple"
+      };
+      return map[t] || "";
+    }
+
+    function fireConfetti() {
+      var colors = ["#E07A5F", "#4F6F6F", "#AAB7B7", "#5B9279", "#D9A441", "#8E7CC3"];
+      for (var i = 0; i < 40; i++) {
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(c);
+        (function (el) {
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 3200);
+        })(c);
+      }
+    }
+
+    var plan = getLastPlan();
+    var card = document.getElementById('resultCard');
+    var battery = getBattery();
+    var duration = getDuration();
+    var dislikes = getDislikes();
+    var context = getContext();
+    var events = getEvents();
+    var pressure = getPressure();
+
+    if (battery < 40) {
+      card.classList.add('mode-low');
+    } else if (battery < 70) {
+      card.classList.add('mode-mid');
+    } else {
+      card.classList.add('mode-high');
+    }
+
+    if (!plan) {
+      document.getElementById('emptyState').style.display = 'block';
+      document.getElementById('planContent').style.display = 'none';
+    } else {
+      document.getElementById('emptyState').style.display = 'none';
+      document.getElementById('planContent').style.display = 'block';
+
+      document.getElementById('pName').textContent = plan.name;
+      document.getElementById('pReason').textContent = plan.reason;
+      var note = getContextNote(context);
+      var noteEl = document.getElementById('pContextNote');
+      if (note) {
+        noteEl.textContent = note;
+      } else {
+        noteEl.style.display = 'none';
+      }
+      var pnote = getPressureNote(pressure);
+      var pnoteEl = document.getElementById('pPressureNote');
+      if (pnote) {
+        pnoteEl.textContent = pnote;
+      } else {
+        pnoteEl.style.display = 'none';
+      }
+      document.getElementById('pTime').textContent = plan.time;
+      document.getElementById('pCost').textContent = plan.cost;
+      document.getElementById('pDrain').textContent = plan.drain + '%';
+      document.getElementById('pRule').textContent = plan.rule;
+
+      var place = getPlanPlace(plan.name);
+      if (place) {
+        document.getElementById('placeField').style.display = 'block';
+        document.getElementById('pPlace').textContent = place;
+      }
+
+      var strip = document.getElementById('diagStrip');
+      var chips = [
+        '电量 ' + battery + '%',
+        '时长 ' + duration,
+        dislikes.length ? '不想 ' + dislikes.length + ' 项' : '没什么不想的'
+      ];
+      if (context) {
+        chips.push('场景：' + context);
+      }
+      if (pressure) {
+        chips.push('压力：' + pressure);
+      }
+      chips.forEach(function (text) {
+        var s = document.createElement('span');
+        s.className = 'diag-chip';
+        s.textContent = text;
+        strip.appendChild(s);
+      });
+
+      var scene = document.getElementById('sceneArea');
+      var emoji = getPlanEmoji(plan);
+      var mainEl = document.createElement('span');
+      mainEl.className = 'scene-emoji';
+      mainEl.textContent = emoji;
+      scene.appendChild(mainEl);
+      getPlanParticles(plan).forEach(function (p) {
+        for (var k = 0; k < 3; k++) {
+          var s = document.createElement('span');
+          s.className = 'scene-particle';
+          s.textContent = p;
+          s.style.left = (12 + Math.random() * 76) + '%';
+          s.style.top = (30 + Math.random() * 60) + '%';
+          s.style.animationDelay = (Math.random() * 3) + 's';
+          s.style.animationDuration = (4 + Math.random() * 3) + 's';
+          scene.appendChild(s);
+        }
+      });
+
+      var dialogue = document.getElementById('dialogueArea');
+      planDialogue(plan).forEach(function (line) {
+        var row = document.createElement('div');
+        row.className = 'chat-row';
+        var av = document.createElement('span');
+        av.className = 'chat-avatar';
+        av.textContent = '🦥';
+        var bub = document.createElement('div');
+        bub.className = 'chat-bubble';
+        bub.textContent = line;
+        row.appendChild(av);
+        row.appendChild(bub);
+        dialogue.appendChild(row);
+      });
+
+      var tagsEl = document.getElementById('pTags');
+      tagsEl.innerHTML = '';
+      plan.tags.forEach(function (t) {
+        var span = document.createElement('span');
+        span.className = 'tag ' + tagClass(t);
+        span.textContent = t;
+        tagsEl.appendChild(span);
+      });
+
+      var keepBtn = document.getElementById('keepBtn');
+      if (getLastPlanDone()) {
+        keepBtn.textContent = '已执行 ✓';
+      } else if (isPlanCollected(plan.name)) {
+        keepBtn.textContent = '已收藏 ✓';
+      }
+      keepBtn.addEventListener('click', function () {
+        saveCollectedPlan(plan);
+        setLastPlanDone(true);
+        keepBtn.textContent = '已执行 ✓';
+      });
+
+      document.getElementById('redrawBtn').addEventListener('click', function () {
+        var check = redrawCheck();
+        if (check.prompt) {
+          if (!confirm(check.prompt)) {
+            return;
+          }
+        }
+        location.href = 'draw.html';
+      });
+
+      var pool = filterPlans(battery, duration, dislikes, context, events, pressure);
+      var alts = uniquePlans(pool).filter(function (p) {
+        return p.name !== plan.name;
+      }).slice(0, 3);
+      var altList = document.getElementById('altList');
+      if (alts.length === 0) {
+        document.getElementById('altSection').style.display = 'none';
+      } else {
+        alts.forEach(function (alt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'alt-chip';
+          b.textContent = alt.name;
+          b.addEventListener('click', function () {
+            setLastPlan(alt);
+            setLastPlanDone(false);
+            location.reload();
+          });
+          altList.appendChild(b);
+        });
+      }
+
+      fireConfetti();
+    }
+  </script>
+</body>
+</html>

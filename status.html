@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反内耗娱乐决策站 · 电量检测</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">反内耗娱乐决策站</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="status.html" class="active">测电量</a>
+        <a href="anti-optimal.html">反最优</a>
+        <a href="draw.html">抽签</a>
+        <a href="result.html">结果</a>
+        <a href="quotes.html">语录墙</a>
+        <a href="about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <ol class="steps">
+      <li class="active"><span>1</span>测电量</li>
+      <li><span>2</span>反最优</li>
+      <li><span>3</span>抽签</li>
+      <li><span>4</span>方案</li>
+    </ol>
+    <section class="card">
+      <h1>你现在还剩多少社交电量？</h1>
+
+      <div class="battery-wrap">
+        <div class="battery-ring" id="batteryRing">
+          <div class="ring-inner">
+            <div class="pct" id="pct">60%</div>
+            <div class="level" id="level">电量中等 · 只适合低强度活动</div>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="bar-fill" id="barFill" style="width:60%;background:#D9A441"></div>
+        </div>
+      </div>
+
+      <h2>我当下的心情（单选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="radio" name="mood" value="焦虑"><span>焦虑</span></label>
+        <label class="chip"><input type="radio" name="mood" value="疲惫"><span>疲惫</span></label>
+        <label class="chip"><input type="radio" name="mood" value="烦躁"><span>烦躁</span></label>
+        <label class="chip"><input type="radio" name="mood" value="想躲起来"><span>想躲起来</span></label>
+        <label class="chip"><input type="radio" name="mood" value="无聊"><span>无聊</span></label>
+        <label class="chip"><input type="radio" name="mood" value="卷不动了"><span>卷不动了</span></label>
+        <label class="chip"><input type="radio" name="mood" value="想摆烂"><span>想摆烂</span></label>
+        <label class="chip"><input type="radio" name="mood" value="麻木了"><span>麻木了</span></label>
+        <label class="chip"><input type="radio" name="mood" value="莫名emo"><span>莫名emo</span></label>
+        <label class="chip"><input type="radio" name="mood" value="想逃离地球"><span>想逃离地球</span></label>
+        <label class="chip"><input type="radio" name="mood" value="还好，还能撑"><span>还好，还能撑</span></label>
+        <label class="chip"><input type="radio" name="mood" value="有点小开心"><span>有点小开心</span></label>
+        <label class="chip"><input type="radio" name="mood" value="期待放假"><span>期待放假</span></label>
+        <label class="chip"><input type="radio" name="mood" value="电量满格"><span>电量满格</span></label>
+      </div>
+
+      <h2>刚刚经历的事（多选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="checkbox" name="events" value="上完课"><span>上完课</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="早八"><span>早八</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="小组汇报"><span>小组汇报</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="小组作业有人摆烂"><span>小组作业有人摆烂</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="开会"><span>开会</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="被艾特全员"><span>被艾特全员</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="刷消息轰炸"><span>刷消息轰炸</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="班级群接龙打卡"><span>班级群接龙打卡</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="被导师叮嘱"><span>被导师叮嘱</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="被催交材料"><span>被催交材料</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="抢课没抢到"><span>抢课没抢到</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="绩点焦虑"><span>绩点焦虑</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="熬夜没睡好"><span>熬夜没睡好</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="食堂踩雷"><span>食堂踩雷</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="社团学生工作"><span>社团学生工作</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="和室友有点摩擦"><span>和室友有点摩擦</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="什么都没干但很累"><span>什么都没干但很累</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="上课听不懂"><span>上课听不懂</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="图书馆学不进去"><span>图书馆学不进去</span></label>
+        <label class="chip"><input type="checkbox" name="events" value="通勤路上"><span>通勤路上</span></label>
+      </div>
+      <input type="text" class="inline-input" id="customEvent" placeholder="还有别的糟心事？自己写一个（按 -10 计）">
+
+      <h2>可用空闲时长（单选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="radio" name="duration" value="20分钟"><span>20分钟</span></label>
+        <label class="chip"><input type="radio" name="duration" value="1h以内"><span>1h以内</span></label>
+        <label class="chip"><input type="radio" name="duration" value="2h"><span>2h</span></label>
+        <label class="chip"><input type="radio" name="duration" value="3h"><span>3h</span></label>
+        <label class="chip"><input type="radio" name="duration" value="一个下午"><span>一个下午</span></label>
+        <label class="chip"><input type="radio" name="duration" value="半天"><span>半天</span></label>
+        <label class="chip"><input type="radio" name="duration" value="一整天"><span>一整天</span></label>
+        <label class="chip"><input type="radio" name="duration" value="随便多久，只想逃"><span>随便多久，只想逃</span></label>
+      </div>
+
+      <h2>你现在正在干嘛（单选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="radio" name="context" value="在教室上课"><span>在教室上课</span></label>
+        <label class="chip"><input type="radio" name="context" value="在图书馆自习"><span>在图书馆自习</span></label>
+        <label class="chip"><input type="radio" name="context" value="在宿舍"><span>在宿舍</span></label>
+        <label class="chip"><input type="radio" name="context" value="在外面通勤"><span>在外面通勤</span></label>
+        <label class="chip"><input type="radio" name="context" value="刚下课，正闲着"><span>刚下课，正闲着</span></label>
+        <label class="chip"><input type="radio" name="context" value="躺在床上"><span>躺在床上</span></label>
+      </div>
+
+      <h2>最近的压力状态（单选）</h2>
+      <div class="option-group">
+        <label class="chip"><input type="radio" name="pressure" value="最近一直高压"><span>最近一直高压</span></label>
+        <label class="chip"><input type="radio" name="pressure" value="有点压力，但还能扛"><span>有点压力，但还能扛</span></label>
+        <label class="chip"><input type="radio" name="pressure" value="最近挺轻松"><span>最近挺轻松</span></label>
+      </div>
+
+      <p style="margin-top:28px">
+        <button class="btn btn-primary btn-block" id="nextBtn" type="button">确认状态，下一步</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 反内耗娱乐决策站 · 数据仅保存在你的浏览器里</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    function updateBattery() {
+      var moodEl = document.querySelector('input[name="mood"]:checked');
+      var moodKey = moodEl ? moodEl.value : null;
+      var eventEls = document.querySelectorAll('input[name="events"]:checked');
+      var eventKeys = Array.prototype.map.call(eventEls, function (e) { return e.value; });
+      var custom = document.getElementById('customEvent').value.trim();
+
+      var b = calcBattery(moodKey, eventKeys);
+      if (custom) {
+        b = b - 10;
+      }
+      b = Math.max(0, Math.min(100, b));
+      setBattery(b);
+      var level = batteryLevel(b);
+      var color = batteryColor(b);
+
+      document.getElementById('batteryRing').style.background =
+        'conic-gradient(' + color + ' ' + b + '%, var(--track) 0%)';
+      document.getElementById('pct').textContent = b + '%';
+      document.getElementById('level').textContent = level.short + ' · ' + level.text;
+
+      var fill = document.getElementById('barFill');
+      fill.style.width = b + '%';
+      fill.style.background = color;
+    }
+
+    var inputs = document.querySelectorAll('input[name="mood"], input[name="events"]');
+    Array.prototype.forEach.call(inputs, function (el) {
+      el.addEventListener('change', updateBattery);
+    });
+    document.getElementById('customEvent').addEventListener('input', updateBattery);
+
+    document.getElementById('nextBtn').addEventListener('click', function () {
+      var durationEl = document.querySelector('input[name="duration"]:checked');
+      var contextEl = document.querySelector('input[name="context"]:checked');
+      var pressureEl = document.querySelector('input[name="pressure"]:checked');
+      var eventEls = document.querySelectorAll('input[name="events"]:checked');
+      var eventKeys = Array.prototype.map.call(eventEls, function (e) { return e.value; });
+      setDuration(durationEl ? durationEl.value : '随便多久，只想逃');
+      setContext(contextEl ? contextEl.value : '');
+      setPressure(pressureEl ? pressureEl.value : '');
+      setEvents(eventKeys);
+      updateBattery();
+      location.href = 'anti-optimal.html';
+    });
+
+    updateBattery();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反内耗娱乐决策站 · 语录墙</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">反内耗娱乐决策站</a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="status.html">测电量</a>
+        <a href="anti-optimal.html">反最优</a>
+        <a href="draw.html">抽签</a>
+        <a href="result.html">结果</a>
+        <a href="quotes.html" class="active">语录墙</a>
+        <a href="about.html">关于</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card quote-card">
+      <h1>今天不努力宣言</h1>
+      <p class="quote-mark">“</p>
+      <p class="quote-text" id="quoteText"></p>
+      <p class="muted">—— 随机掉落 · 拒绝鸡汤</p>
+      <div class="btn-row" style="justify-content:center;margin-top:22px">
+        <button class="btn btn-primary" id="refreshBtn" type="button">随机刷新一句</button>
+        <button class="btn btn-ghost" id="collectBtn" type="button">收藏这句</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>已收藏的句子 <span class="muted" id="collectCount"></span></h2>
+      <div class="collected-list" id="collectedList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 反内耗娱乐决策站 · 数据仅保存在你的浏览器里</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    var quoteEl = document.getElementById('quoteText');
+    var queue = [];
+    var current = '';
+
+    function refillQueue() {
+      queue = shuffle(QUOTES);
+    }
+
+    function showRandom() {
+      if (queue.length === 0) {
+        refillQueue();
+      }
+      current = queue.shift();
+      quoteEl.textContent = current;
+    }
+
+    function renderCollected() {
+      var arr = getCollectedQuotes();
+      document.getElementById('collectCount').textContent = '（' + arr.length + ' 句）';
+      var list = document.getElementById('collectedList');
+      list.innerHTML = '';
+      arr.forEach(function (q) {
+        var item = document.createElement('div');
+        item.className = 'collected-item';
+        var text = document.createElement('span');
+        text.textContent = q;
+        item.appendChild(text);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', showRandom);
+    document.getElementById('collectBtn').addEventListener('click', function () {
+      saveCollectedQuote(current);
+      renderCollected();
+    });
+
+    refillQueue();
+    showRandom();
+    renderCollected();
+  </script>
+</body>
+</html>
